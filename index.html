@@ -1,43 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Todo List</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWASP WSTG v4.2 Pentest & GRC Checklist</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="badge">OWASP WSTG v4.2 • AppSec & GRC</span>
+        <h1>Web Application Pentest Checklist</h1>
+        <p class="subtitle">Structured security assessment tracker, evidence logger, and automated audit report generator.</p>
+      </div>
+      <div class="header-actions">
+        <button id="exportMdBtn" class="btn btn-primary">Export Markdown Report</button>
+        <button id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+        <button id="resetBtn" class="btn btn-danger">Reset</button>
+      </div>
+    </header>
 
-    <div class="container">
-        <h1>Todo List</h1>
+    <!-- Engagement Scope Metadata -->
+    <section class="card meta-grid">
+      <div class="input-group">
+        <label for="targetName">Target Application / Scope</label>
+        <input type="text" id="targetName" placeholder="e.g., https://staging.target-app.com" />
+      </div>
+      <div class="input-group">
+        <label for="assessorName">Lead Assessor</label>
+        <input type="text" id="assessorName" value="Timothy Wilson Marthen" />
+      </div>
+      <div class="input-group">
+        <label for="auditDate">Assessment Date</label>
+        <input type="date" id="auditDate" />
+      </div>
+    </section>
 
-        <div class="input-section">
-            <input type="text" id="taskInput" placeholder="Add a todo...">
-            <input type="date" id="dateInput">
-            <button id="addBtn">+</button>
-        </div>
+    <!-- Live Metrics Dashboard -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Completion Progress</span>
+        <strong class="stat-value" id="progressStat">0%</strong>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Passed Controls</span>
+        <strong class="stat-value text-pass" id="passStat">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Findings (Failed)</span>
+        <strong class="stat-value text-fail" id="failStat">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Critical / High Risk</span>
+        <strong class="stat-value text-crit" id="highRiskStat">0</strong>
+      </div>
+    </section>
 
-        <div class="action-section">
-            <button id="filterBtn">Filter</button>
-            <button id="deleteAllBtn">Delete All</button>
-        </div>
+    <!-- Filter & Add Custom Test -->
+    <section class="card toolbar">
+      <div class="filter-group">
+        <input type="text" id="searchInput" placeholder="Search WSTG ID, vulnerability, or keyword..." />
+        <select id="categoryFilter">
+          <option value="ALL">All Categories</option>
+        </select>
+        <select id="statusFilter">
+          <option value="ALL">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Pass">Pass</option>
+          <option value="Fail">Fail (Vulnerable)</option>
+          <option value="N/A">N/A</option>
+        </select>
+      </div>
+      <button id="toggleCustomFormBtn" class="btn btn-secondary">+ Add Custom Check</button>
+    </section>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Task</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="taskTable">
-                <tr>
-                    <td colspan="4">No task found</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <!-- Custom Check Form (Hidden by Default) -->
+    <section id="customFormCard" class="card hidden">
+      <h3>Add Custom Security Test Case</h3>
+      <form id="customCheckForm" class="custom-form-grid">
+        <input type="text" id="customId" placeholder="ID (e.g., CUST-01)" required />
+        <select id="customCategory" required>
+          <option value="Information Gathering">Information Gathering</option>
+          <option value="Authentication & Session">Authentication & Session</option>
+          <option value="Access Control (IDOR)">Access Control (IDOR)</option>
+          <option value="Input Validation (SQLi/XSS)">Input Validation (SQLi/XSS)</option>
+          <option value="Security Misconfiguration">Security Misconfiguration</option>
+        </select>
+        <input type="text" id="customTitle" placeholder="Test Case Title (e.g., JWT Algorithm None Bypass)" required />
+        <input type="text" id="customDesc" placeholder="Testing objective / payload hint" required />
+        <button type="submit" class="btn btn-primary">Save Check</button>
+      </form>
+    </section>
 
-    <script src="js/script.js"></script>
+    <!-- Checklist Container -->
+    <main id="checklistContainer" class="checklist-wrapper"></main>
+  </div>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
